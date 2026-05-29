@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的個人儀表板 | Personal Dashboard</title>
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for sleek icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Animated Blobs -->
+    <div class="blob-container">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Main Dashboard Container -->
+    <main class="dashboard-container">
+        <div class="glass-card">
+            
+            <!-- Header Section with Greeting -->
+            <header class="profile-section">
+                <div class="avatar-glow">
+                    <i class="fa-solid fa-user-astronaut"></i>
+                </div>
+                <div class="greeting-container">
+                    <span class="greeting-prefix" id="greeting-time">您好</span>
+                    <div class="name-wrapper">
+                        <h1 id="user-name" class="display-name" title="點擊以修改名字">讀入中...</h1>
+                        <button id="edit-btn" class="icon-btn" title="修改名字">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Inline Name Editing Modal/Input Area (Hidden by default, shown on click) -->
+            <div id="edit-pane" class="edit-pane hidden">
+                <div class="input-group">
+                    <input type="text" id="name-input" maxlength="20" placeholder="輸入您的名字...">
+                    <button id="save-btn" class="action-btn save-btn">確定</button>
+                    <button id="cancel-btn" class="action-btn cancel-btn">取消</button>
+                </div>
+            </div>
+
+            <!-- Time & Date Widget -->
+            <section class="time-widget">
+                <div class="clock-face">
+                    <span id="clock-hours" class="time-digit">00</span>
+                    <span class="clock-colon">:</span>
+                    <span id="clock-minutes" class="time-digit">00</span>
+                    <span class="clock-colon">:</span>
+                    <span id="clock-seconds" class="time-digit">00</span>
+                </div>
+                
+                <div class="date-container">
+                    <div class="calendar-icon">
+                        <i class="fa-regular fa-calendar-days"></i>
+                    </div>
+                    <div class="date-details">
+                        <span id="full-date" class="date-text">2026 年 05 月 29 日</span>
+                        <span id="day-of-week" class="day-text">星期五</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bottom Stats / Quick Info Footer -->
+            <footer class="dashboard-footer">
+                <div class="footer-item">
+                    <i class="fa-regular fa-lightbulb"></i>
+                    <span id="daily-tip">祝您擁有美好的一天！</span>
+                </div>
+            </footer>
+        </div>
+    </main>
+
+    <!-- Main JavaScript File -->
+    <script src="script.js"></script>
+</body>
+</html>
