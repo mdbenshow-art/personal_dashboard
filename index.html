@@ -10,8 +10,437 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
     <!-- FontAwesome for sleek icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Main Style Sheet -->
-    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* Custom Theme Variables & Stylesheets */
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0b0f19 0%, #111827 50%, #1e1b4b 100%);
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --card-border: rgba(255, 255, 255, 0.09);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent-primary: #6366f1; /* Indigo */
+            --accent-secondary: #a855f7; /* Purple */
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --font-sans: 'Outfit', 'Noto Sans TC', sans-serif;
+        }
+
+        /* Base Reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg-gradient);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Background Animated Blobs */
+        .blob-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            mix-blend-mode: screen;
+            animation: floatBlob 20s infinite alternate ease-in-out;
+        }
+
+        .blob-1 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--accent-primary) 0%, transparent 70%);
+            top: 10%;
+            left: 15%;
+            animation-delay: 0s;
+        }
+
+        .blob-2 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--accent-secondary) 0%, transparent 70%);
+            bottom: 10%;
+            right: 15%;
+            animation-delay: 5s;
+        }
+
+        .blob-3 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, #ec4899 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: 10s;
+            animation-duration: 25s;
+        }
+
+        @keyframes floatBlob {
+            0% {
+                transform: translate(0px, 0px) scale(1);
+            }
+            50% {
+                transform: translate(30px, -50px) scale(1.1);
+            }
+            100% {
+                transform: translate(-20px, 20px) scale(0.9);
+            }
+        }
+
+        /* Main Dashboard Wrapper */
+        .dashboard-container {
+            width: 90%;
+            max-width: 550px;
+            z-index: 10;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Glassmorphism Card Container */
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Glow reflection effect */
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 80%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Profile / Header Area */
+        .profile-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 35px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 25px;
+        }
+
+        .avatar-glow {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+            font-size: 24px;
+            color: #fff;
+            flex-shrink: 0;
+            animation: pulseGlow 3s infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            0% {
+                box-shadow: 0 0 15px rgba(99, 102, 241, 0.4);
+            }
+            100% {
+                box-shadow: 0 0 25px rgba(168, 85, 247, 0.6);
+            }
+        }
+
+        .greeting-container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .greeting-prefix {
+            font-size: 14px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 4px;
+        }
+
+        .name-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .display-name {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: color 0.3s;
+            background: linear-gradient(to right, #ffffff, #e2e8f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .display-name:hover {
+            color: var(--accent-primary);
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 18px;
+            cursor: pointer;
+            transition: color 0.3s, transform 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
+        }
+
+        .icon-btn:hover {
+            color: var(--text-primary);
+            transform: scale(1.1);
+        }
+
+        .icon-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Edit Name Area */
+        .edit-pane {
+            margin-bottom: 25px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 16px;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        .input-group input {
+            flex-grow: 1;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 10px 14px;
+            color: var(--text-primary);
+            font-size: 15px;
+            outline: none;
+            font-family: var(--font-sans);
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 10px rgba(99, 102, 241, 0.2);
+        }
+
+        .action-btn {
+            border: none;
+            border-radius: 8px;
+            padding: 10px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.3s, transform 0.1s;
+            font-family: var(--font-sans);
+        }
+
+        .action-btn:active {
+            transform: scale(0.97);
+        }
+
+        .save-btn {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: white;
+        }
+
+        .cancel-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+        }
+
+        .cancel-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Time & Date Display Widget */
+        .time-widget {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .clock-face {
+            font-family: 'Outfit', sans-serif;
+            font-size: 64px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(to bottom, #ffffff 30%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 20px rgba(255, 255, 255, 0.1);
+        }
+
+        .time-digit {
+            display: inline-block;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .clock-colon {
+            font-size: 54px;
+            vertical-align: super;
+            margin: 0 -4px;
+            color: var(--accent-primary);
+            animation: blink 1s infinite;
+            -webkit-text-fill-color: var(--accent-primary); /* Overrides text gradient */
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+
+        .date-container {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 12px 24px;
+            gap: 16px;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .calendar-icon {
+            font-size: 22px;
+            color: var(--accent-secondary);
+        }
+
+        .date-details {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .date-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .day-text {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* Dashboard Footer */
+        .dashboard-footer {
+            display: flex;
+            justify-content: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .footer-item i {
+            color: #eab308; /* Yellow alert bulb */
+        }
+
+        /* Responsive Scaling */
+        @media (max-width: 480px) {
+            .glass-card {
+                padding: 24px 16px;
+                border-radius: 16px;
+            }
+            
+            .clock-face {
+                font-size: 46px;
+            }
+            
+            .time-digit {
+                min-width: 55px;
+            }
+            
+            .clock-colon {
+                font-size: 38px;
+            }
+            
+            .display-name {
+                font-size: 22px;
+            }
+        }
+    </style>
 </head>
 <body>
     <!-- Background Animated Blobs -->
@@ -81,7 +510,152 @@
         </div>
     </main>
 
-    <!-- Main JavaScript File -->
-    <script src="script.js"></script>
+    <!-- Inline JavaScript -->
+    <script>
+        // DOM Elements
+        const clockHours = document.getElementById('clock-hours');
+        const clockMinutes = document.getElementById('clock-minutes');
+        const clockSeconds = document.getElementById('clock-seconds');
+        const fullDate = document.getElementById('full-date');
+        const dayOfWeek = document.getElementById('day-of-week');
+        const greetingTime = document.getElementById('greeting-time');
+        const userName = document.getElementById('user-name');
+        const editBtn = document.getElementById('edit-btn');
+        const editPane = document.getElementById('edit-pane');
+        const nameInput = document.getElementById('name-input');
+        const saveBtn = document.getElementById('save-btn');
+        const cancelBtn = document.getElementById('cancel-btn');
+        const dailyTip = document.getElementById('daily-tip');
+
+        // Daily quotes/tips database
+        const quotes = [
+            "祝您擁有美好的一天！✨",
+            "今天又是充滿希望的新開始。💪",
+            "保持微笑，最美好的事情即將發生。😊",
+            "專注於當下，踏實走好每一步。🌟",
+            "你比想像中更強大，加油！🔥",
+            "生活明朗，萬物可愛，願你也是。🍀",
+            "喝杯水，深呼吸，今天也是棒棒的一天。🥤",
+            "勇敢嘗試，即使是一小步也是進步。🚀"
+        ];
+
+        // Weekday translation map
+        const chineseWeekdays = [
+            "星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"
+        ];
+
+        // Initialize application
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Load user name
+            initUserName();
+            
+            // 2. Start clock
+            updateTime();
+            setInterval(updateTime, 1000);
+            
+            // 3. Set random quote
+            setRandomQuote();
+            
+            // 4. Setup event listeners
+            setupEventListeners();
+        });
+
+        // Load name from localStorage or set default
+        function initUserName() {
+            const savedName = localStorage.getItem('dashboard_user_name');
+            if (savedName && savedName.trim() !== '') {
+                userName.textContent = savedName;
+            } else {
+                userName.textContent = '林仕斌';
+            }
+        }
+
+        // Update clock and dates
+        function updateTime() {
+            const now = new Date();
+            
+            // Time extraction & format padding
+            const hrs = String(now.getHours()).padStart(2, '0');
+            const mins = String(now.getMinutes()).padStart(2, '0');
+            const secs = String(now.getSeconds()).padStart(2, '0');
+            
+            // Update clock text
+            clockHours.textContent = hrs;
+            clockMinutes.textContent = mins;
+            clockSeconds.textContent = secs;
+            
+            // Dynamic greeting based on time of day
+            const hourInt = now.getHours();
+            let greeting = "您好";
+            if (hourInt >= 5 && hourInt < 12) {
+                greeting = "早上好 🌅";
+            } else if (hourInt >= 12 && hourInt < 14) {
+                greeting = "午安 ☀️";
+            } else if (hourInt >= 14 && hourInt < 18) {
+                greeting = "下午好 ☕";
+            } else {
+                greeting = "晚上好 🌙";
+            }
+            greetingTime.textContent = greeting;
+            
+            // Date update
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const date = String(now.getDate()).padStart(2, '0');
+            
+            fullDate.textContent = `${year} 年 ${month} 月 ${date} 日`;
+            dayOfWeek.textContent = chineseWeekdays[now.getDay()];
+        }
+
+        // Select static random quote for the session
+        function setRandomQuote() {
+            const randomIndex = Math.floor(Math.random() * quotes.length);
+            dailyTip.textContent = quotes[randomIndex];
+        }
+
+        // Handle interactive events
+        function setupEventListeners() {
+            // Click name or edit button to edit
+            userName.addEventListener('click', openEditPane);
+            editBtn.addEventListener('click', openEditPane);
+            
+            // Confirm editing
+            saveBtn.addEventListener('click', saveName);
+            
+            // Cancel editing
+            cancelBtn.addEventListener('click', closeEditPane);
+            
+            // Key bindings inside input
+            nameInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    saveName();
+                } else if (e.key === 'Escape') {
+                    closeEditPane();
+                }
+            });
+        }
+
+        function openEditPane() {
+            nameInput.value = userName.textContent === '訪客' ? '' : userName.textContent;
+            editPane.classList.remove('hidden');
+            nameInput.focus();
+        }
+
+        function closeEditPane() {
+            editPane.classList.add('hidden');
+        }
+
+        function saveName() {
+            const newName = nameInput.value.trim();
+            if (newName !== '') {
+                userName.textContent = newName;
+                localStorage.setItem('dashboard_user_name', newName);
+            } else {
+                userName.textContent = '林仕斌';
+                localStorage.removeItem('dashboard_user_name');
+            }
+            closeEditPane();
+        }
+    </script>
 </body>
 </html>
